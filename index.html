@@ -3,624 +3,1242 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talk Together – Connect. Learn. Grow.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk Together – Gemeinsam Sprachen lernen</title>
+
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;font-family:Arial,sans-serif;color:#10254c;line-height:1.7;background:white}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;background:white;border-bottom:1px solid #dbeafe}
-.logo{font-size:28px;font-weight:bold;color:#2563eb}
-.logo small{display:block;font-size:10px;letter-spacing:3px;color:#64748b}
-nav{display:flex;flex-wrap:wrap;gap:20px}
-nav a{color:#10254c;text-decoration:none;font-weight:bold;font-size:14px}
-section{padding:80px 7%}
-.container{max-width:1200px;margin:auto}
-.hero{background:linear-gradient(120deg,#eff6ff,#ffffff,#dbeafe)}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.15;letter-spacing:-2px}
-.hero img{width:100%;height:430px;object-fit:cover;border-radius:25px;box-shadow:0 20px 50px #10254c22}
-.blue{color:#2563eb}
-.eyebrow{color:#2563eb;font-size:12px;letter-spacing:2px;font-weight:bold;text-transform:uppercase}
-p{color:#64748b}
-h2{font-size:clamp(28px,4vw,42px);line-height:1.25}
-.center{text-align:center}
-.subtitle{max-width:750px;margin:0 auto 35px}
-.btn,button{display:inline-block;background:#2563eb;color:white;border:0;border-radius:10px;padding:13px 22px;text-decoration:none;font:inherit;font-weight:bold;cursor:pointer;margin:4px}
-button:hover,.btn:hover{background:#1d4ed8}
-button:disabled{opacity:.5;cursor:not-allowed}
-.outline{background:white;color:#2563eb;border:1px solid #2563eb}
-.outline:hover{background:#dbeafe}
-.stats{background:#10254c;color:white;display:flex;justify-content:center;gap:65px;padding:30px;text-align:center;flex-wrap:wrap}
-.stats strong{display:block;font-size:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
-.card{background:white;border:1px solid #dbeafe;border-radius:20px;padding:28px;box-shadow:0 8px 30px #10254c09;transition:.2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #10254c18}
-.icon{font-size:32px;background:#eff6ff;padding:12px;border-radius:15px;display:inline-block}
-.light{background:#f5f8ff}
-.avatar{width:95px;height:95px;border-radius:50%;background:linear-gradient(135deg,#dbeafe,#93c5fd);display:flex;align-items:center;justify-content:center;font-size:35px;font-weight:bold;margin:0 auto 15px}
-.tag{display:inline-block;padding:5px 13px;background:#eff6ff;color:#2563eb;border-radius:20px;font-size:12px}
-.filters{text-align:center;margin:25px 0}
-.panel{max-width:800px;margin:auto;background:white;border:1px solid #dbeafe;padding:30px;border-radius:22px;box-shadow:0 15px 40px #10254c12}
-label{display:block;font-weight:bold;margin-top:12px}
-input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white;color:#10254c}
-.result{padding:20px;background:#eff6ff;border-radius:12px;margin-top:20px}
-.chat{max-width:750px;margin:auto;border:1px solid #dbeafe;border-radius:20px;overflow:hidden;background:white}
-.chat-header{background:#10254c;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.messages{height:300px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:15px}
-.message{background:#f1f5f9;padding:12px 18px;border-radius:15px;align-self:flex-start;max-width:85%;overflow-wrap:anywhere}
-.mine{background:#2563eb;color:white;align-self:flex-end}
-.chat-input{display:flex;gap:10px;padding:15px;border-top:1px solid #dbeafe}
-.chat-input input{margin:0;min-width:0}
-.video-screen{max-width:750px;margin:auto;background:#10254c;color:white;border-radius:22px;padding:40px 20px;text-align:center}
-.video-screen p{color:#bfdbfe}
-.red{background:#dc2626}
-.notice{font-size:13px;text-align:center;color:#64748b}
-.pitch{max-width:850px;aspect-ratio:16/9;background:linear-gradient(135deg,#10254c,#2563eb);border-radius:24px;margin:auto;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-.pitch p{color:#dbeafe}
-.pitch iframe{width:100%;height:100%;border:0;border-radius:15px}
-.cta{background:#2563eb;color:white;text-align:center}
-.cta p{color:#dbeafe}
-.cta button{background:white;color:#2563eb}
-details{max-width:850px;margin:15px auto;padding:20px;border:1px solid #dbeafe;border-radius:12px;background:white}
-summary{cursor:pointer;font-weight:bold}
-dialog{width:min(90%,500px);border:0;border-radius:20px;padding:30px;color:#10254c}
-dialog::backdrop{background:#10254c99}
-footer{background:#10254c;color:white;padding:45px 7%}
-footer p{color:#bfdbfe}
-footer a{color:white;text-decoration:none}
-@media(max-width:800px){
-.hero-grid{grid-template-columns:1fr}
-.hero img{height:300px}
-section{padding:50px 5%}
-nav{gap:12px}
-.stats{gap:25px}
-.panel{padding:20px}
+:root {
+  --blue: #2563eb;
+  --navy: #11264b;
+  --muted: #607089;
+  --pale: #eff5ff;
+  --line: #dce5f4;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, sans-serif;
+  color: var(--navy);
+  background: white;
+}
+
+h1,h2,h3,p { margin: 0 0 14px; }
+
+h1 {
+  font-size: clamp(34px,5vw,60px);
+  line-height: 1.12;
+}
+
+h2 {
+  font-size: clamp(25px,3vw,36px);
+  line-height: 1.2;
+}
+
+p { color: var(--muted); }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,.btn {
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  border: 1px solid var(--blue);
+  border-radius: 12px;
+  padding: 11px 18px;
+  background: var(--blue);
+  color: white;
+  display: inline-block;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.outline {
+  background: white;
+  color: var(--blue);
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand svg { width: 44px; }
+
+nav,.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+nav a {
+  background: var(--pale);
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+nav a:hover {
+  background: var(--blue);
+  color: white;
+}
+
+section { padding: 42px 5%; }
+
+.wrap {
+  max-width: 1120px;
+  margin: auto;
+}
+
+.hero {
+  background: linear-gradient(125deg,#eff5ff,#fff);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+
+.accent { color: var(--blue); }
+
+.video {
+  aspect-ratio: 16/9;
+  background: linear-gradient(130deg,var(--navy),var(--blue));
+  border-radius: 22px;
+  color: white;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.video p { color: #dce8ff; }
+
+.play { font-size: 44px; }
+
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video:has(iframe) {
+  display: block;
+  padding: 0;
+}
+
+.soft { background: #f5f8fe; }
+
+.center { text-align: center; }
+
+.chips {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.chip {
+  background: var(--pale);
+  border: 1px solid var(--line);
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-weight: 600;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+  padding: 22px;
+  box-shadow: 0 8px 24px #11264b08;
+}
+
+.rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 10px 2px 18px;
+}
+
+.profile {
+  flex: 0 0 225px;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.profile img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--pale);
+}
+
+.profile h3 { margin: 10px 0 4px; }
+
+.profile p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.profile button {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  font-weight: 650;
+  margin: 10px 0 5px;
+}
+
+input,select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b9c8dc;
+  border-radius: 10px;
+  font: inherit;
+  color: var(--navy);
+  background: white;
+}
+
+form button { margin-top: 16px; }
+
+.chat {
+  padding: 0;
+  overflow: hidden;
+}
+
+.chathead {
+  background: var(--navy);
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chathead strong { flex: 1; }
+
+.chathead button { padding: 7px 11px; }
+
+.messages {
+  height: 240px;
+  overflow: auto;
+  background: #f1f5fb;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  background: white;
+  padding: 10px 14px;
+  border-radius: 14px;
+  max-width: 85%;
+  align-self: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.mine {
+  background: var(--blue);
+  color: white;
+  align-self: flex-end;
+}
+
+.compose {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+}
+
+.compose input { min-width: 0; }
+
+.compose button {
+  margin: 0;
+  padding: 9px 12px;
+}
+
+.benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.booking {
+  background: var(--blue);
+  color: white;
+}
+
+.booking p { color: #e1ebff; }
+
+details {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 9px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+details p { margin: 10px 0 0; }
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 30px 5%;
+}
+
+footer p { color: #c6d6ef; }
+
+dialog {
+  border: 0;
+  border-radius: 20px;
+  padding: 24px;
+  width: min(460px,92vw);
+  color: var(--navy);
+  box-shadow: 0 20px 70px #0005;
+}
+
+dialog::backdrop {
+  background: #11264b99;
+}
+
+.close {
+  float: right;
+  background: white;
+  color: var(--navy);
+  border: 0;
+  padding: 4px 10px;
+}
+
+@media(max-width:700px) {
+  .two { grid-template-columns: 1fr; }
+  section { padding: 30px 5%; }
+  header { align-items: flex-start; }
+  nav { width: 100%; }
+  .compose { flex-wrap: wrap; }
+  .compose input { flex: 1 1 140px; }
 }
 </style>
 </head>
+
 <body>
 
+<!-- LOGO UND NAVIGATION -->
+
 <header>
-<div class="logo">
+
+<a class="brand" href="#start">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<path fill="#2563eb"
+d="M4 8h36a9 9 0 0 1 9 9v15a9 9 0 0 1-9 9H20L8 51V40a9 9 0 0 1-4-8z"/>
+<path fill="#11264b" stroke="white" stroke-width="2"
+d="M34 27h19a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-2v7L40 55h-6a8 8 0 0 1-8-8V35a8 8 0 0 1 8-8z"/>
+<path stroke="white" stroke-width="3" stroke-linecap="round"
+d="M13 24h24M35 39h17M35 46h12"/>
+</svg>
 Talk Together
-<small>CONNECT. LEARN. GROW.</small>
-</div>
+</a>
+
 <nav>
 <a href="#start">Startseite</a>
-<a href="#konzept">Unser Konzept</a>
-<a href="#community">Community</a>
+<a href="#community">Sprachpartner</a>
 <a href="#matching">Matching</a>
 <a href="#chat">Chat</a>
-<a href="#pitch">Pitch-Video</a>
-<a href="#team">Über uns</a>
+<a href="#mitgliedschaft">Mitgliedschaft</a>
 <a href="#termin">Termin buchen</a>
+<a href="#faq">FAQ</a>
 </nav>
+
+<div class="actions">
+<button class="outline" onclick="account(false)">
+Anmelden
+</button>
+<button onclick="account(true)">
+Konto erstellen
+</button>
+</div>
+
 </header>
 
 <main>
 
-<section class="hero" id="start">
-<div class="container hero-grid">
+<!-- STARTSEITE UND PITCH-VIDEO -->
+
+<section id="start" class="hero">
+<div class="wrap two">
+
 <div>
-<span class="eyebrow">Deine digitale Sprachlernplattform</span>
-<h1>Neue Sprachen.<br>
-<span class="blue">Neue Menschen.</span><br>
-Neue Möglichkeiten.</h1>
-<p>Verbessere deine Deutsch- oder Englischkenntnisse durch gemeinsame Gespräche, passende Sprachpartner und einen flexiblen digitalen Austausch.</p>
-<a class="btn" href="#matching">Sprachpartner finden →</a>
-<a class="btn outline" href="#ablauf">So funktioniert's</a>
-<p class="notice">Entdecke unseren interaktiven Webseiten-Prototyp.</p>
+<p class="eyebrow">
+Deine digitale Sprachlernplattform
+</p>
+
+<h1>
+Neue Sprachen.<br>
+<span class="accent">Neue Menschen.</span><br>
+Neue Möglichkeiten.
+</h1>
+
+<p>
+Finde passende Sprachpartner und verbessere dein Deutsch oder Englisch durch gemeinsame Gespräche.
+</p>
+
+<a class="btn" href="#matching">
+Sprachpartner finden →
+</a>
+
+<div class="chips">
+<span class="chip">🇩🇪 Deutsch</span>
+<span class="chip">🇬🇧 Englisch</span>
 </div>
-<img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="Menschen beim gemeinsamen Austausch">
+</div>
+
+<div class="video" id="pitch">
+<div class="play">▷</div>
+<h3>Talk Together</h3>
+<p>Unsere Idee in 45 Sekunden</p>
+<p class="small">Pitch-Video folgt in Kürze.</p>
+</div>
+
 </div>
 </section>
 
-<div class="stats">
-<div><strong>2</strong>Sprachen</div>
-<div><strong>4</strong>Hauptfunktionen</div>
-<div><strong>100%</strong>Digitales Konzept</div>
-</div>
+<!-- COMMUNITY -->
 
-<section id="konzept">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Unsere Mission</span>
-<h2>Sprachen verbinden Menschen.</h2>
-<p class="subtitle">Wir möchten das Sprachenlernen persönlicher, flexibler und alltagsnaher gestalten.</p>
-</div>
-<div class="grid">
-<div class="card">
-<span class="icon">💡</span>
-<h3>Das Problem</h3>
-<p>Viele Menschen lernen eine Fremdsprache, haben aber zu wenige Möglichkeiten, ihre Kenntnisse in echten Gesprächen anzuwenden. Fehlende Gesprächspartner und Unsicherheit erschweren den Lernfortschritt.</p>
-</div>
-<div class="card">
-<span class="icon">🤝</span>
-<h3>Unsere Lösung</h3>
-<p>Talk Together verbindet Menschen, die sich gegenseitig beim Sprachenlernen unterstützen möchten. Passende Partner werden anhand ihrer Sprachen und Interessen vorgeschlagen.</p>
-</div>
-<div class="card">
-<span class="icon">🌍</span>
-<h3>Unsere Vision</h3>
-<p>Wir möchten eine internationale digitale Community aufbauen, die sprachliche und kulturelle Grenzen überwindet und Menschen durch gemeinsames Lernen verbindet.</p>
-</div>
-</div>
-</div>
-</section>
+<section id="community">
+<div class="wrap">
 
-<section class="light">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Deine Vorteile</span>
-<h2>Warum Talk Together?</h2>
-</div>
-<div class="grid">
-<div class="card">
-<span class="icon">🎯</span>
-<h3>Passende Sprachpartner</h3>
-<p>Finde Menschen mit passenden Sprachkenntnissen und gemeinsamen Interessen.</p>
-</div>
-<div class="card">
-<span class="icon">🕒</span>
-<h3>Flexibles Lernen</h3>
-<p>Gestalte deine Lernzeiten individuell und unabhängig von einem festen Stundenplan.</p>
-</div>
-<div class="card">
-<span class="icon">💬</span>
-<h3>Praktische Kommunikation</h3>
-<p>Verbessere deine schriftlichen und mündlichen Sprachkenntnisse.</p>
-</div>
-<div class="card">
-<span class="icon">🌐</span>
-<h3>Kultureller Austausch</h3>
-<p>Entdecke neue Kulturen, Perspektiven und gemeinsame Interessen.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="ablauf">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Einfach und verständlich</span>
-<h2>In vier Schritten zum Sprachpartner</h2>
-</div>
-<div class="grid">
-<div class="card">
-<span class="eyebrow">Schritt 01</span>
-<h3>👤 Profil erstellen</h3>
-<p>Wähle deine Sprachen, Interessen und Lernziele.</p>
-</div>
-<div class="card">
-<span class="eyebrow">Schritt 02</span>
-<h3>🤝 Matching</h3>
-<p>Entdecke passende Sprachpartner.</p>
-</div>
-<div class="card">
-<span class="eyebrow">Schritt 03</span>
-<h3>💬 Kontakt aufnehmen</h3>
-<p>Lerne deinen Sprachpartner im Chat kennen.</p>
-</div>
-<div class="card">
-<span class="eyebrow">Schritt 04</span>
-<h3>🎥 Gemeinsam lernen</h3>
-<p>Trainiere deine Sprachkenntnisse in gemeinsamen Gesprächen.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="light" id="community">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Unsere Community</span>
+<p class="eyebrow">Unsere Community</p>
 <h2>Entdecke deinen Sprachpartner</h2>
-<p class="subtitle">Lerne unsere Beispielprofile kennen.</p>
+
+<p>
+Finde Menschen, die mit dir gemeinsam lernen möchten.
+</p>
+
+<div class="actions">
+
+<button class="outline" onclick="filter('Alle')">
+Alle
+</button>
+
+<button class="outline" onclick="filter('Deutsch')">
+Deutsch
+</button>
+
+<button class="outline" onclick="filter('Englisch')">
+Englisch
+</button>
+
+<button class="outline"
+onclick="rail.scrollBy({left:-250,behavior:'smooth'})">
+←
+</button>
+
+<button class="outline"
+onclick="rail.scrollBy({left:250,behavior:'smooth'})">
+→
+</button>
+
 </div>
-<div class="filters">
-<button onclick="renderProfiles('all')">Alle Profile</button>
-<button class="outline" onclick="renderProfiles('Deutsch')">Deutsch</button>
-<button class="outline" onclick="renderProfiles('Englisch')">Englisch</button>
-</div>
-<div class="grid" id="profiles"></div>
-<p class="notice">Alle Profile sind fiktiv und dienen ausschließlich der Demonstration.</p>
+
+<div class="rail" id="rail"></div>
+
+<p class="small">
+Fiktive Profile und illustrierte Avatare zur Demonstration.
+</p>
+
 </div>
 </section>
 
-<section id="matching">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Partnersuche</span>
+<!-- MATCHING -->
+
+<section id="matching" class="soft">
+<div class="wrap two">
+
+<div>
+<p class="eyebrow">Partnersuche</p>
 <h2>Wer passt zu dir?</h2>
-<p class="subtitle">Erstelle dein Demo-Lernprofil und finde einen passenden Sprachpartner.</p>
+
+<p>
+Wähle deine Sprachen und dein Lernniveau.
+Entdecke passende Sprachpartner.
+</p>
+
+<div id="results" aria-live="polite"></div>
 </div>
-<div class="panel">
+
+<form class="panel" id="matchForm">
+
 <h3>Dein Lernprofil</h3>
-<label for="native">Welche Sprache sprichst du?</label>
-<select id="native">
+
+<label for="speaks">
+Welche Sprache sprichst du?
+</label>
+
+<select id="speaks">
 <option>Deutsch</option>
 <option>Englisch</option>
 </select>
-<label for="learning">Welche Sprache möchtest du lernen?</label>
-<select id="learning">
+
+<label for="learns">
+Welche Sprache möchtest du lernen?
+</label>
+
+<select id="learns">
 <option>Englisch</option>
 <option>Deutsch</option>
 </select>
+
 <label for="level">Dein Sprachniveau</label>
+
 <select id="level">
 <option>Anfänger – A1/A2</option>
-<option>Mittelstufe – B1/B2</option>
-<option>Fortgeschritten – C1/C2</option>
+<option>Fortgeschritten – B1/B2</option>
+<option>Sehr fortgeschritten – C1/C2</option>
 </select>
-<label for="interest">Deine Interessen</label>
-<select id="interest">
-<option>Reisen</option>
-<option>Musik</option>
-<option>Sport</option>
-<option>Filme</option>
-<option>Kultur</option>
-<option>Studium</option>
-</select>
-<button onclick="findMatch()">🔍 Sprachpartner finden</button>
-<div id="matchResult" aria-live="polite"></div>
-</div>
-</div>
-</section>
 
-<section class="light" id="chat">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Gemeinsam kommunizieren</span>
-<h2>Dein erster Chat</h2>
-<p class="subtitle">Probiere eine beispielhafte Unterhaltung aus.</p>
-</div>
-<div class="chat">
-<div class="chat-header">
-<div><strong id="chatName">James</strong><br>
-<small>Demo-Chat</small></div>
-<button onclick="startCall()">🎥 Video</button>
-</div>
-<div class="messages" id="messages" aria-live="polite">
-<div class="message">Hi! Nice to meet you. Would you like to practise English today?</div>
-</div>
-<form class="chat-input" onsubmit="sendMessage();return false;">
-<input id="chatInput" aria-label="Nachricht" placeholder="Nachricht schreiben..." autocomplete="off">
-<button type="submit">Senden</button>
+<button>Sprachpartner finden</button>
+
 </form>
 </div>
-<p class="notice">Simulation mit automatischen Beispielantworten. Keine echte Kommunikation zwischen Nutzern.</p>
+</section>
+
+<!-- CHAT UND KOMMUNIKATION -->
+
+<section id="chat">
+<div class="wrap two">
+
+<div>
+<p class="eyebrow">Gemeinsam kommunizieren</p>
+
+<h2>Sprachen leben durch Gespräche.</h2>
+
+<p>
+Schreibe Nachrichten, tausche Sprachnachrichten aus oder starte einen Anruf.
+</p>
+
+<p class="small">
+Interaktive Simulation ohne echte Kommunikation, Kamera- oder Mikrofonzugriff.
+</p>
+</div>
+
+<div class="panel chat">
+
+<div class="chathead">
+
+<strong id="chatName">James</strong>
+
+<button onclick="callDemo('Telefon')">
+☎
+</button>
+
+<button onclick="callDemo('Video')">
+📹 Video
+</button>
+
+</div>
+
+<div class="messages" id="messages"
+aria-live="polite"></div>
+
+<form class="compose" id="chatForm">
+
+<input id="message"
+placeholder="Nachricht schreiben …"
+aria-label="Nachricht"
+autocomplete="off">
+
+<button type="button" onclick="voiceDemo()">
+🎙
+</button>
+
+<button>Senden</button>
+
+</form>
+</div>
+
 </div>
 </section>
 
-<section id="videochat">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Persönlicher Austausch</span>
-<h2>Gemeinsam sprechen und lernen</h2>
-<p class="subtitle">Teste unsere Videochat-Simulation.</p>
-</div>
-<div class="video-screen">
-<div class="avatar" id="videoAvatar">J</div>
-<h3 id="videoName">James</h3>
-<p id="callStatus">Bereit für deinen Demo-Videoanruf</p>
-<button id="startButton" onclick="startCall()">Anruf starten</button>
-<button id="micButton" onclick="toggleMic()" disabled>🎙 Mikrofon</button>
-<button id="cameraButton" onclick="toggleCamera()" disabled>📷 Kamera</button>
-<button class="red" id="endButton" onclick="endCall()" disabled>Auflegen</button>
-</div>
-<p class="notice">Es wird keine echte Kamera- oder Mikrofonverbindung hergestellt.</p>
-</div>
-</section>
+<!-- UNSERE MISSION -->
 
-<section class="light" id="geschaeftsmodell">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Unser Geschäftsmodell</span>
-<h2>Gemeinsam lernen – langfristig profitieren</h2>
-<p class="subtitle">Unser geplantes Geschäftsmodell basiert auf einer bezahlbaren jährlichen Mitgliedschaft, um die Plattform langfristig wirtschaftlich betreiben zu können.</p>
-</div>
-<div class="panel center">
-<span class="eyebrow">Geplante Jahresmitgliedschaft</span>
-<h2>Talk Together Membership</h2>
-<p>✓ Zugang zur Sprachlern-Community</p>
-<p>✓ Persönliches Benutzerprofil</p>
-<p>✓ Partnersuche und Matching</p>
-<p>✓ Chat- und Video-Funktionen</p>
-<p>✓ Flexibler Sprachaustausch</p>
-<a class="btn" href="#termin">Mehr erfahren</a>
-<p class="notice">Der Mitgliedschaftspreis steht noch nicht fest. Im Prototyp werden keine echten Registrierungen oder Zahlungen durchgeführt.</p>
+<section class="soft center" id="mission">
+<div class="wrap">
+
+<p class="eyebrow">Unsere Mission</p>
+
+<h2>Sprachen verbinden Menschen.</h2>
+
+<p>
+Wir machen Sprachenlernen persönlicher, flexibler und alltagsnah – durch den direkten Austausch mit anderen Menschen.
+</p>
+
+<div class="benefits">
+
+<span class="chip">
+✓ Passende Sprachpartner
+</span>
+
+<span class="chip">
+✓ Flexibles Lernen
+</span>
+
+<span class="chip">
+✓ Praktische Kommunikation
+</span>
+
+<span class="chip">
+✓ Kultureller Austausch
+</span>
+
 </div>
 </div>
 </section>
 
-<section id="pitch">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Unsere Idee auf den Punkt gebracht</span>
-<h2>Unsere Vision in 45 Sekunden</h2>
-<p class="subtitle">Erfahre mehr über unsere Geschäftsidee und ihren Mehrwert.</p>
+<!-- GESCHÄFTSMODELL -->
+
+<section id="mitgliedschaft">
+<div class="wrap two">
+
+<div>
+
+<p class="eyebrow">Unser Geschäftsmodell</p>
+
+<h2>
+Gemeinsam lernen – langfristig profitieren.
+</h2>
+
+<p>
+Unser geplantes Geschäftsmodell basiert auf einer bezahlbaren jährlichen Mitgliedschaft.
+</p>
+
 </div>
-<div class="pitch" id="pitchVideo">
-<div style="font-size:50px">▶</div>
-<h2>Talk Together</h2>
-<p>Unser Pitch-Video folgt in Kürze.</p>
+
+<div class="panel">
+
+<h3>Talk Together Membership</h3>
+
+<p>
+✓ Persönliches Profil<br>
+✓ Zugang zur Community<br>
+✓ Partnersuche und Matching<br>
+✓ Chat- und Videofunktionen<br>
+✓ Flexibler Sprachaustausch
+</p>
+
+<button onclick="account(true)">
+Konto erstellen und beitreten
+</button>
+
+<p class="small">
+Der Jahrespreis steht noch nicht fest.
+Keine echte Zahlung oder Mitgliedschaft im Prototyp.
+</p>
+
 </div>
 </div>
 </section>
 
-<section class="cta" id="termin">
-<div class="container">
-<h2>Bereit für neue Möglichkeiten?</h2>
-<p>Vereinbare einen persönlichen Termin mit unserem Projektteam und lerne unsere Geschäftsidee näher kennen.</p>
-<button onclick="bookAppointment()">📅 Jetzt Termin vereinbaren</button>
-<p id="bookingStatus">Die Calendly-Terminbuchung wird in Kürze integriert.</p>
+<!-- TERMINBUCHUNG -->
+
+<section id="termin" class="booking center">
+<div class="wrap">
+
+<h2>Plane deinen nächsten Sprachaustausch.</h2>
+
+<p>
+Buche eine Demo-Sprachsession mit dem Projektteam.
+</p>
+
+<button class="outline" onclick="book()">
+📅 Sprachsession buchen
+</button>
+
+<p id="bookingStatus" class="small"
+aria-live="polite">
+Calendly wird in Kürze integriert.
+</p>
+
 </div>
 </section>
 
-<section class="light" id="faq">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Noch Fragen?</span>
+<!-- HÄUFIG GESTELLTE FRAGEN -->
+
+<section id="faq" class="soft">
+<div class="wrap">
+
+<p class="eyebrow">Noch Fragen?</p>
 <h2>Häufig gestellte Fragen</h2>
-</div>
+
 <details>
 <summary>Was ist Talk Together?</summary>
-<p>Eine digitale Startup-Idee, die Menschen durch passende Sprachpartnerschaften beim gemeinsamen Sprachenlernen unterstützt.</p>
+<p>
+Eine digitale Plattform für gemeinsames Sprachenlernen durch den Austausch mit passenden Sprachpartnern.
+</p>
 </details>
+
+<details>
+<summary>Wie funktioniert Talk Together?</summary>
+<p>
+1. Lernprofil erstellen.<br>
+2. Passende Sprachpartner finden.<br>
+3. Kontakt im Chat aufnehmen.<br>
+4. Gemeinsam durch Gespräche lernen.
+</p>
+</details>
+
 <details>
 <summary>Welche Sprachen werden angeboten?</summary>
-<p>Zunächst konzentrieren wir uns auf Deutsch und Englisch. Weitere Sprachen sind langfristig denkbar.</p>
+<p>Deutsch und Englisch.</p>
 </details>
+
 <details>
 <summary>Für wen ist Talk Together geeignet?</summary>
-<p>Für Menschen, die ihre Sprachkenntnisse durch regelmäßigen Austausch verbessern möchten, beispielsweise Studierende und Berufstätige.</p>
+<p>
+Für Menschen, die Deutsch oder Englisch lernen und ihre Kenntnisse praktisch anwenden möchten.
+</p>
 </details>
+
 <details>
 <summary>Ist die Mitgliedschaft kostenlos?</summary>
-<p>Langfristig ist eine bezahlbare jährliche Mitgliedschaft vorgesehen. Der Prototyp kann kostenlos ausprobiert werden.</p>
+<p>
+Geplant ist eine bezahlbare Jahresmitgliedschaft.
+Der Prototyp ist kostenlos und enthält kein Zahlungssystem.
+</p>
 </details>
+
 <details>
 <summary>Wie funktioniert das Matching?</summary>
-<p>Der Prototyp berücksichtigt die ausgewählten Sprachen und Interessen, um passende Beispielprofile vorzuschlagen.</p>
+<p>
+Die Demo schlägt Profile mit passenden Sprachkombinationen vor.
+Das Sprachniveau wird als Lernwunsch angezeigt.
+</p>
 </details>
-<details>
-<summary>Funktionieren Chat und Videoanrufe bereits?</summary>
-<p>Beide Funktionen werden interaktiv simuliert. Echte Kommunikation zwischen Nutzern ist noch nicht möglich.</p>
-</details>
-</div>
-</section>
 
-<section id="team">
-<div class="container">
-<div class="center">
-<span class="eyebrow">Die Menschen hinter der Idee</span>
-<h2>Zwei Studentinnen. Eine gemeinsame Vision.</h2>
-<p class="subtitle">Talk Together entsteht im Rahmen eines studentischen Projektmanagement-Projekts an der htw saar.</p>
-</div>
-<div class="grid">
-<div class="card center">
-<div class="avatar">S</div>
-<h3>Sima</h3>
-<span class="tag">Projektleitung</span>
-<p>Webentwicklung, Webdesign und Pitch-Video</p>
-</div>
-<div class="card center">
-<div class="avatar">S</div>
-<h3>Solen</h3>
-<span class="tag">Projektleitung</span>
-<p>Inhalte und Projektdokumentation</p>
-</div>
-</div>
-<p class="notice">Gemeinsam verantwortlich für Projektkoordination, Integration und Qualitätssicherung.</p>
+<details>
+<summary>Funktionieren Chat und Anrufe bereits?</summary>
+<p>
+Die Funktionen werden interaktiv simuliert.
+Es gibt keine echte Verbindung zwischen Nutzern.
+</p>
+</details>
+
+<details>
+<summary>Wie kann ich eine Sprachsession buchen?</summary>
+<p>
+Über die Terminbuchung mit Calendly kann nach der Integration eine Demo-Sprachsession mit dem Projektteam vereinbart werden.
+</p>
+</details>
+
 </div>
 </section>
 
 </main>
 
+<!-- FUSSBEREICH -->
+
 <footer>
-<div class="container">
-<div class="grid">
-<div>
-<h2>Talk Together</h2>
-<p>Connect. Learn. Grow.</p>
-<p>Gemeinsam lernen. Gemeinsam wachsen.</p>
-</div>
-<div>
-<h3>Entdecken</h3>
-<a href="#konzept">Unser Konzept</a><br>
-<a href="#community">Community</a><br>
-<a href="#matching">Matching</a><br>
-<a href="#faq">Häufige Fragen</a>
-</div>
-<div>
-<h3>Unser Projekt</h3>
-<a href="#team">Über uns</a><br>
-<a href="#pitch">Pitch-Video</a><br>
-<a href="#termin">Termin vereinbaren</a>
-</div>
-</div>
-<hr style="border:0;border-top:1px solid #ffffff33">
-<p class="center">© 2026 Talk Together | htw saar | Studentischer Webseiten-Prototyp</p>
+<div class="wrap">
+
+<h3>Talk Together</h3>
+
+<p>
+Über uns: Wir sind Sima und Solen, zwei Studentinnen der htw saar, und entwickeln Talk Together im Rahmen unseres Projektmanagement-Projekts.
+</p>
+
+<p>
+© 2026 Talk Together · Studentischer Webseiten-Prototyp
+</p>
+
 </div>
 </footer>
 
-<dialog id="profileDialog">
-<div id="profileDetails"></div>
-<button onclick="document.getElementById('profileDialog').close()">Schließen</button>
+<!-- POP-UP FENSTER -->
+
+<dialog id="modal">
+
+<button class="close"
+onclick="modal.close()"
+aria-label="Schließen">
+✕
+</button>
+
+<div id="modalBody"></div>
+
 </dialog>
 
 <script>
 
-const profiles=[
-{name:"Anna",age:23,speaks:"Deutsch",learns:"Englisch",interests:["Reisen","Musik","Kultur"],bio:"Ich möchte mein Englisch verbessern und neue Kulturen kennenlernen."},
-{name:"James",age:24,speaks:"Englisch",learns:"Deutsch",interests:["Sport","Reisen","Filme"],bio:"I would like to improve my German and meet new language partners."},
-{name:"Lena",age:22,speaks:"Deutsch",learns:"Englisch",interests:["Studium","Filme","Musik"],bio:"Ich möchte sicherer Englisch sprechen."},
-{name:"Emma",age:25,speaks:"Englisch",learns:"Deutsch",interests:["Kultur","Musik","Studium"],bio:"I enjoy learning languages and discovering different cultures."}
+// PITCH-VIDEO UND CALENDLY
+// Die echten Links werden später ergänzt.
+
+const YOUTUBE_ID = '';
+const CALENDLY_URL = '';
+
+// SPRACHPARTNER
+
+const people = [
+['Anna',23,'Deutsch','Englisch','#a85b42','#f3d9bc'],
+['James',24,'Englisch','Deutsch','#49372d','#d5e6ff'],
+['Lena',22,'Deutsch','Englisch','#c39b54','#e7e0fa'],
+['Emma',25,'Englisch','Deutsch','#382a26','#f6dbe4'],
+['Noah',26,'Deutsch','Englisch','#493b32','#d9ece2'],
+['Sophie',23,'Englisch','Deutsch','#a04f38','#f5e5c7']
 ];
 
-let partner=profiles[1];
-let conversation=0;
+const $ = id => document.getElementById(id);
 
-function renderProfiles(language="all"){
-document.getElementById("profiles").innerHTML=profiles.map((p,i)=>{
-if(language!=="all"&&p.speaks!==language)return "";
-return `<div class="card center">
-<div class="avatar">${p.name[0]}</div>
-<h3>${p.name}, ${p.age}</h3>
-<span class="tag">Beispielprofil</span>
-<p>Spricht: ${p.speaks}</p>
-<p>Lernt: ${p.learns}</p>
-<p>${p.interests.join(" · ")}</p>
-<button onclick="openProfile(${i})">Profil ansehen</button>
-</div>`;
-}).join("");
+const rail = $('rail');
+const modal = $('modal');
+const modalBody = $('modalBody');
+
+let current = 1;
+
+// PROFILBILDER
+
+function avatar(i) {
+
+let p = people[i];
+let hair = p[4];
+let bg = p[5];
+
+let skin = [
+'#e9b18e','#dba781','#f0c4a0',
+'#b77b56','#c68e69','#efbd9a'
+][i];
+
+return 'data:image/svg+xml;charset=utf-8,' +
+encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 200 170">
+
+<rect width="200" height="170" fill="${bg}"/>
+
+<path d="M32 170Q40 112 100 113Q160 112 168 170"
+fill="${['#446d9c','#47665e','#786ba5','#a05b70','#536c91','#9c744b'][i]}"/>
+
+<ellipse cx="100" cy="70" rx="42" ry="51"
+fill="${hair}"/>
+
+<rect x="87" y="96" width="26" height="27"
+rx="10" fill="${skin}"/>
+
+<ellipse cx="100" cy="75" rx="31" ry="39"
+fill="${skin}"/>
+
+<path d="M65 67Q57 22 101 24Q142 25 137 66Q115 55 105 40Q91 62 65 67"
+fill="${hair}"/>
+
+<circle cx="88" cy="75" r="3" fill="#253047"/>
+<circle cx="112" cy="75" r="3" fill="#253047"/>
+
+<path d="M91 91Q100 99 109 91"
+fill="none" stroke="#934f4a"
+stroke-width="2.5" stroke-linecap="round"/>
+
+</svg>
+`);
 }
 
-function openProfile(i){
-const p=profiles[i];
-document.getElementById("profileDetails").innerHTML=`
-<div class="center">
-<div class="avatar">${p.name[0]}</div>
-<h2>${p.name}, ${p.age}</h2>
-<p>${p.bio}</p>
-<p>Spricht: ${p.speaks}</p>
-<p>Lernt: ${p.learns}</p>
-<p>Interessen: ${p.interests.join(", ")}</p>
-<button onclick="selectPartner(${i})">Chat ausprobieren</button>
-</div>`;
-document.getElementById("profileDialog").showModal();
+// PROFILE FILTERN
+
+function filter(lang) {
+
+rail.innerHTML = people.map((p,i) =>
+lang === 'Alle' || p[2] === lang
+? `
+<article class="panel profile">
+
+<img src="${avatar(i)}"
+alt="Illustrierter Avatar von ${p[0]}">
+
+<h3>${p[0]}, ${p[1]}</h3>
+
+<p>Spricht: ${p[2]}</p>
+<p>Lernt: ${p[3]}</p>
+
+<button onclick="profile(${i})">
+Profil ansehen
+</button>
+
+</article>
+`
+: '').join('');
+
+rail.scrollLeft = 0;
 }
 
-function findMatch(){
-const native=document.getElementById("native").value;
-const learning=document.getElementById("learning").value;
-const interest=document.getElementById("interest").value;
-const level=document.getElementById("level").value;
-const result=document.getElementById("matchResult");
+filter('Alle');
 
-if(native===learning){
-result.innerHTML='<div class="result">Bitte wähle unterschiedliche Sprachen aus.</div>';
+// POP-UP ÖFFNEN
+
+function show(html) {
+
+modalBody.innerHTML = html;
+
+if (!modal.open) {
+modal.showModal();
+}
+}
+
+// PROFIL ANSEHEN
+
+function profile(i) {
+
+let p = people[i];
+
+show(`
+<img src="${avatar(i)}"
+alt="Avatar"
+style="width:100%;max-height:180px;object-fit:contain;border-radius:12px">
+
+<h2>${p[0]}, ${p[1]}</h2>
+
+<p>Spricht ${p[2]} · Lernt ${p[3]}</p>
+
+<p>
+Ich freue mich auf gemeinsame Sprachgespräche!
+</p>
+
+<button onclick="openChat(${i})">
+Nachricht schreiben
+</button>
+`);
+}
+
+// KONTO ERSTELLEN UND ANMELDEN
+
+function account(register) {
+
+show(`
+<h2>
+${register ? 'Konto erstellen' : 'Anmelden'}
+</h2>
+
+<p>
+Demo – bitte keine echten persönlichen Daten eingeben.
+</p>
+
+<form id="accountForm">
+
+${register ?
+'<label for="demoName">Demo-Name</label><input id="demoName" value="Alex" required>'
+: ''}
+
+<label for="demoMail">Demo-E-Mail</label>
+
+<input id="demoMail" type="email"
+value="alex@example.com" required>
+
+<label for="demoPass">Demo-Passwort</label>
+
+<input id="demoPass" type="password"
+value="demo1234" required minlength="6">
+
+<button>
+${register ? 'Konto erstellen' : 'Anmelden'}
+</button>
+
+</form>
+
+<p class="small">
+Es werden keine Konten angelegt und keine Daten gespeichert.
+</p>
+
+<button class="outline"
+onclick="account(${!register})">
+
+${register ? 'Bereits ein Konto?' : 'Noch kein Konto?'}
+
+</button>
+`);
+
+$('accountForm').onsubmit = e => {
+
+e.preventDefault();
+
+show(`
+<h2>Willkommen!</h2>
+
+<p>
+Die Demo war erfolgreich.
+Es wurde kein echtes Konto erstellt.
+</p>
+
+<button onclick="modal.close();location.hash='matching'">
+Sprachpartner finden
+</button>
+`);
+};
+}
+
+// MATCHING-FUNKTION
+
+$('matchForm').onsubmit = e => {
+
+e.preventDefault();
+
+let s = $('speaks').value;
+let l = $('learns').value;
+let r = $('results');
+
+if (s === l) {
+
+r.textContent =
+'Bitte wähle zwei unterschiedliche Sprachen.';
+
 return;
 }
 
-const matches=profiles.filter(p=>p.speaks===learning&&p.learns===native).sort((a,b)=>Number(b.interests.includes(interest))-Number(a.interests.includes(interest)));
+r.innerHTML =
+'<h3>Deine passenden Sprachpartner</h3>' +
+'<p class="small">Lernwunsch: ' +
+$('level').value + '</p>' +
 
-if(!matches.length){
-result.innerHTML='<div class="result">Kein passendes Beispielprofil gefunden.</div>';
-return;
+people.map((p,i) =>
+p[2] === l && p[3] === s
+? `
+<button class="outline"
+style="margin:4px"
+onclick="profile(${i})">
+
+${p[0]} ansehen
+
+</button>
+`
+: '').join('');
+};
+
+// CHAT-NACHRICHTEN
+
+function bubble(text,mine=false) {
+
+let b = document.createElement('div');
+
+b.className = 'bubble' + (mine ? ' mine' : '');
+
+b.textContent = text;
+
+$('messages').append(b);
+
+$('messages').scrollTop =
+$('messages').scrollHeight;
 }
 
-const p=matches[0];
+function resetChat() {
 
-result.innerHTML=`<div class="result center">
-<div class="avatar">${p.name[0]}</div>
-<h3>Dein Sprachpartner: ${p.name}</h3>
-<p>✓ Passende Sprachkombination</p>
-<p>${p.interests.includes(interest)?"✓ Gemeinsames Interesse: "+interest:"Kein gemeinsames ausgewähltes Interesse"}</p>
-<p>Dein Niveau: ${level}</p>
-<p class="notice">Das Niveau wird angezeigt, aber noch nicht für die Matching-Bewertung verwendet.</p>
-<button onclick="selectPartner(${profiles.indexOf(p)})">Chat starten</button>
-</div>`;
+$('chatName').textContent = people[current][0];
+
+$('messages').innerHTML = '';
+
+bubble(
+people[current][2] === 'Englisch'
+? 'Hi! Nice to meet you. Shall we practise English?'
+: 'Hallo! Schön, dich kennenzulernen. Wollen wir Deutsch üben?'
+);
 }
 
-function selectPartner(i){
-partner=profiles[i];
-conversation++;
-endCall();
-document.getElementById("chatName").textContent=partner.name;
-document.getElementById("videoName").textContent=partner.name;
-document.getElementById("videoAvatar").textContent=partner.name[0];
-document.getElementById("messages").innerHTML="";
-addMessage(partner.speaks==="Deutsch"?"Hallo! Möchtest du gemeinsam Deutsch üben?":"Hi! Shall we practise English together?",false);
-document.getElementById("profileDialog").close();
-document.getElementById("chat").scrollIntoView();
+resetChat();
+
+function openChat(i) {
+
+current = i;
+
+resetChat();
+
+modal.close();
+
+location.hash = 'chat';
 }
 
-function addMessage(text,mine){
-const box=document.getElementById("messages");
-const message=document.createElement("div");
-message.className=mine?"message mine":"message";
-message.textContent=text;
-box.appendChild(message);
-box.scrollTop=box.scrollHeight;
+$('chatForm').onsubmit = e => {
+
+e.preventDefault();
+
+let v = $('message').value.trim();
+
+if (!v) return;
+
+bubble(v,true);
+
+$('message').value = '';
+
+let i = current;
+
+setTimeout(() => {
+
+if (i === current) {
+
+bubble(
+people[i][2] === 'Englisch'
+? 'Great! Let’s practise together.'
+: 'Sehr gerne! Lass uns gemeinsam üben.'
+);
+
 }
 
-function sendMessage(){
-const input=document.getElementById("chatInput");
-const text=input.value.trim();
-if(!text)return;
-addMessage(text,true);
-input.value="";
-const current=conversation;
-const replies=partner.speaks==="Deutsch"?
-["Das klingt interessant!","Was möchtest du heute üben?","Erzähle mir mehr über deine Interessen."]:
-["That sounds great!","What would you like to practise today?","Tell me more about your interests."];
+},450);
+};
 
-setTimeout(()=>{
-if(current!==conversation)return;
-addMessage(replies[Math.floor(Math.random()*replies.length)],false);
-},800);
+// SPRACHNACHRICHTEN
+
+function voiceDemo() {
+
+bubble(
+'▶  ▂▅▃▆▂▅▃  0:08 · Sprachnachricht (Demo)',
+true
+);
+
+bubble(
+'Sprachnachricht erhalten (Simulation).'
+);
 }
 
-let mic=true;
-let camera=true;
+// TELEFON- UND VIDEOANRUFE
 
-function startCall(){
-mic=true;
-camera=true;
-document.getElementById("callStatus").textContent="Demo-Videoanruf läuft...";
-document.getElementById("startButton").disabled=true;
-document.getElementById("micButton").disabled=false;
-document.getElementById("cameraButton").disabled=false;
-document.getElementById("endButton").disabled=false;
-document.getElementById("micButton").textContent="🎙 Mikrofon an";
-document.getElementById("cameraButton").textContent="📷 Kamera an";
-document.getElementById("videoAvatar").style.visibility="visible";
-document.getElementById("videochat").scrollIntoView();
+function callDemo(type) {
+
+show(`
+
+<h2>${type}anruf</h2>
+
+<p>Mit ${people[current][0]}</p>
+
+<p id="callStatus">
+Bereit für deinen Demo-Anruf.
+</p>
+
+<button onclick="
+document.getElementById('callStatus').textContent='Demo-Anruf läuft';
+this.disabled=true">
+
+Anruf starten
+
+</button>
+
+<button class="outline"
+onclick="this.textContent=this.textContent==='Mikrofon aus'?'Mikrofon an':'Mikrofon aus'">
+
+Mikrofon an
+
+</button>
+
+${type === 'Video'
+? `<button class="outline"
+onclick="this.textContent=this.textContent==='Kamera aus'?'Kamera an':'Kamera aus'">
+Kamera an
+</button>`
+: ''}
+
+<p class="small">
+Keine echte Audio- oder Videoverbindung.
+</p>
+
+<button style="background:#dc2626;border-color:#dc2626"
+onclick="modal.close()">
+
+Auflegen
+
+</button>
+
+`);
 }
 
-function toggleMic(){
-mic=!mic;
-document.getElementById("micButton").textContent=mic?"🎙 Mikrofon an":"🔇 Mikrofon aus";
-}
+// CALENDLY-TERMINBUCHUNG
 
-function toggleCamera(){
-camera=!camera;
-document.getElementById("cameraButton").textContent=camera?"📷 Kamera an":"Kamera aus";
-document.getElementById("videoAvatar").style.visibility=camera?"visible":"hidden";
-}
+function book() {
 
-function endCall(){
-document.getElementById("callStatus").textContent="Demo-Videoanruf beendet";
-document.getElementById("startButton").disabled=false;
-document.getElementById("micButton").disabled=true;
-document.getElementById("cameraButton").disabled=true;
-document.getElementById("endButton").disabled=true;
-document.getElementById("videoAvatar").style.visibility="visible";
-}
+if (CALENDLY_URL) {
 
-const calendlyLink="";
-const youtubeVideoId="";
+window.open(
+CALENDLY_URL,
+'_blank',
+'noopener,noreferrer'
+);
 
-function bookAppointment(){
-if(calendlyLink){
-window.open(calendlyLink,"_blank","noopener");
-}else{
-document.getElementById("bookingStatus").textContent="Die Terminbuchung ist noch nicht verfügbar.";
+} else {
+
+$('bookingStatus').textContent =
+'Die Terminbuchung ist noch nicht verfügbar. Der Calendly-Link folgt.';
+
 }
 }
 
-if(calendlyLink){
-document.getElementById("bookingStatus").textContent="Wähle einen verfügbaren Termin mit unserem Projektteam.";
+// YOUTUBE-VIDEO EINBINDEN
+
+if (YOUTUBE_ID) {
+
+let f = document.createElement('iframe');
+
+f.src =
+'https://www.youtube-nocookie.com/embed/' +
+encodeURIComponent(YOUTUBE_ID);
+
+f.title = 'Talk Together Pitch-Video';
+
+f.allowFullscreen = true;
+
+$('pitch').replaceChildren(f);
 }
 
-if(youtubeVideoId){
-document.getElementById("pitchVideo").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${youtubeVideoId}" title="Talk Together Pitch-Video" allowfullscreen></iframe>`;
-}
+if (CALENDLY_URL) {
 
-renderProfiles();
+$('bookingStatus').textContent =
+'Wähle einen verfügbaren Termin im Kalender.';
+
+}
 
 </script>
+
 </body>
 </html>
