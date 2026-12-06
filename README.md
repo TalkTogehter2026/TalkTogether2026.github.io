@@ -63,3 +63,9 @@ Semester: Wintersemester 2026/2027
 Sprint 1 – Entwicklung eines interaktiven Webseiten-Prototyps.
 
 Die dargestellten Nutzerprofile sind fiktiv. Die Kontoerstellung sowie die Chat- und Anruffunktionen dienen ausschließlich der Demonstration. Es findet keine echte Kommunikation zwischen Nutzern und keine Zahlungsabwicklung statt.
+
+## Lizenz
+
+Der eigene Quellcode dieses Projekts steht unter der MIT-Lizenz.
+
+Bilder, Musik, Videomaterial und Inhalte von Drittanbietern sind nicht automatisch von dieser Lizenz umfasst. Für diese gelten die jeweiligen Nutzungsbedingungen und Lizenzbestimmungen.
