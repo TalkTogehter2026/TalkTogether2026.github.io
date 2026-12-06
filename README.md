@@ -42,7 +42,7 @@ Der aktuelle Prototyp ist kostenlos nutzbar. Langfristig ist eine bezahlbare Jah
 
 ## Webseite
 
-https://talktogehter2026.github.io/TalkTogether2026.github.io/#partners
+https://talktogehter2026.github.io/TalkTogether2026.github.io/
 
 ## Pitch-Video
 
