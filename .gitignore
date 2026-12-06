@@ -1,0 +1,15 @@
+# Systemdateien
+.DS_Store
+Thumbs.db
+
+# Temporäre Dateien
+*.tmp
+*.log
+
+# Editor-Dateien
+.vscode/
+.idea/
+
+# Lokale Konfigurationsdateien
+.env
+.env.*
